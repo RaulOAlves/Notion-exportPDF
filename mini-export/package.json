@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@notionhq/client": "^5.3.0",
+    "dotenv": "^17.2.3",
+    "marked": "^16.4.1",
+    "notion-to-md": "^3.1.9",
+    "puppeteer": "^24.26.0"
+  }
+}

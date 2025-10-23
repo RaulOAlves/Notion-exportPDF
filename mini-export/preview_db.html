@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/>
+<style>
+@page { size: A4; margin: 18mm 16mm; }
+@page { @bottom-right { content: "Página " counter(page) " de " counter(pages); font-size: 10px; color: #666; } }
+body { font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; line-height: 1.45; color: #222; -webkit-font-smoothing:antialiased; }
+h1.cover-title { text-align: center; margin: 0; font-size: 34px; }
+header.cover { margin: 0 -16mm 6mm -16mm; position: relative; }
+.cover-banner { width: 100%; height: 90px; overflow: hidden; }
+.cover-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover-content { text-align: center; padding: 12px 12px 8px; max-width: 820px; margin: 6px auto 12px; }
+.cover-content h1 { margin: 0 0 6px; font-size: 30px; font-weight: 700; color: #0f172a; }
+.cover-intro { color: #374151; max-width: 720px; margin: 6px auto 0; font-size: 13px; line-height: 1.45; text-align:center }
+.cover-intro p { margin: 6px 0; }
+.cover-page { break-after: page; }
+h1 { font-size: 26px; margin: 0 0 14px; letter-spacing: .2px; }
+h2 { font-size: 18px; margin: 20px 0 8px; }
+p  { margin: 8px 0; }
+.meta { color: #667085; margin-bottom: 12px; }
+section { break-inside: avoid; margin-bottom: 16px; }
+.page-break { break-before: page; }
+img, table, blockquote, pre, code { break-inside: avoid; }
+.notion img { max-width: 100%; height: auto; }
+.db { width: 100%; border-collapse: collapse; font-size: 12px; /* table-layout:auto para permitir colunas naturais */ table-layout: auto; }
+.db th, .db td { border: 1px solid #e5e7eb; padding: 8px 10px; vertical-align: top; text-align: left; word-wrap: break-word; overflow-wrap: anywhere; word-break: break-word; -webkit-hyphens: auto; hyphens: auto; }
+.db th { background: #f8fafc; font-weight: 600; }
+.db thead { display: table-header-group; } /* garante repetição do cabeçalho em impressão/pagedjs */
+.notion h1, .notion h2, .notion h3 { margin: 18px 0 8px; }
+.notion ul, .notion ol { padding-left: 20px; }
+.notion blockquote { border-left: 3px solid #e4e7ec; margin: 8px 0; padding: 6px 10px; color: #475467; }
+/* pequenas regras para evitar que células enormes empurrem layout */
+.db th, .db td { max-width: 33vw; }
+/* Allow long ids/relations to wrap */
+.db td { overflow-wrap: anywhere; }
+/* TOC */
+.toc { margin: 18px 0 24px; padding: 12px 14px; border-top: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; background: transparent; }
+.toc h2 { margin: 0 0 8px; font-size: 16px; text-align:center; font-weight:700 }
+.toc ul { margin:8px 0 0; padding-left: 18px; }
+.toc a { color: #0b5cff; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+/* Investimento highlight */
+.investment { border: 1px solid #fde68a; background: #fffaf0; padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; }
+.investment h2, .investment h3 { margin-top: 8px; }
+/* Table visual tweaks for better print */
+.db th, .db td { padding: 10px 12px; }
+.db td { vertical-align: middle; }
+.db tr:nth-child(even) td { background: #fff; }
+.db caption { caption-side: bottom; text-align: left; color: #374151; font-weight: 600; margin-top: 6px; }
+
+
+@media screen {
+  .pagedjs_pages { background: #eceff1; padding: 16px 0; }
+  .pagedjs_page { margin: 10px auto; box-shadow: 0 0 12px rgba(0,0,0,.12); position: relative; }
+  .pagedjs_pagebox { outline: 1px dashed rgba(0,0,0,.25); outline-offset: -1px; }
+  .pagedjs_margin-top, .pagedjs_margin-right, .pagedjs_margin-bottom, .pagedjs_margin-left { background: rgba(0,0,0,.03); }
+  .pagedjs_page::after { content: "Página " counter(page); position: absolute; right: 8mm; bottom: 6mm; font-size: 10px; color: #666; }
+}
+
+/* Cover full-page background */
+header.cover { position: relative; margin: 0 -16mm 0 -16mm; }
+.cover-page { min-height: calc(297mm - 36mm); /* full content height */ position: relative; overflow: hidden; }
+.cover-banner { position: absolute; left: 0; right: 0; top: 0; height: 100%; z-index: 0; }
+.cover-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover-content { position: relative; z-index: 2; display:flex; flex-direction:column; align-items:center; justify-content:center; height: 100%; padding: 0 20mm; box-sizing: border-box; }
+.cover-content h1 { color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); font-size: 40px; margin-bottom: 12px; }
+.cover-intro { color: rgba(255,255,255,0.95); max-width: 760px; font-size: 14px; line-height: 1.5; text-align:center; }
+</style></head>
+<body><main>
+        <section class="db-section" id="db-section-294b98bd-d740-80cd-9c8b-edd6f3cad22b">
+          <h2>Atividades — Descrição dos Serviços</h2>
+          <table class="db">
+            <thead><tr><th>Atividades</th><th>Quantidade</th><th>Valor Unit.</th><th>Valor</th></tr></thead>
+            <tbody><tr><td>Desenvolvimento e Implementação Completa do Sistema de Dashboard de Renda Digna</td><td>1</td><td>R$ 17.000,00</td><td>R$ 17.000,00</td></tr></tbody>
+          </table>
+        </section></main></body></html>
