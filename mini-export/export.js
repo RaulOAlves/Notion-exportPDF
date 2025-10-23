@@ -38,8 +38,8 @@ section { break-inside: avoid; margin-bottom: 16px; }
 .page-break { break-before: page; }
 img, table, blockquote, pre, code { break-inside: avoid; }
 .notion img { max-width: 100%; height: auto; }
-.db { width: 100%; border-collapse: collapse; font-size: 12px; /* table-layout:auto para permitir colunas naturais */ table-layout: auto; }
-.db th, .db td { border: 1px solid #e5e7eb; padding: 8px 10px; vertical-align: top; text-align: left; word-wrap: break-word; overflow-wrap: anywhere; word-break: break-word; -webkit-hyphens: auto; hyphens: auto; }
+.db { width: 100%; border-collapse: collapse; font-size: 12px; /* table-layout:auto para permitir colunas naturais */ table-layout: auto; margin: 16px 0; }
+.db th, .db td { border: 1px solid #e5e7eb; padding: 12px 14px; vertical-align: top; text-align: left; word-wrap: break-word; overflow-wrap: anywhere; word-break: break-word; -webkit-hyphens: auto; hyphens: auto; }
 .db th { background: #f8fafc; font-weight: 600; }
 .db thead { display: table-header-group; } /* garante repetição do cabeçalho em impressão/pagedjs */
 .notion h1, .notion h2, .notion h3 { margin: 18px 0 8px; }
@@ -50,13 +50,16 @@ img, table, blockquote, pre, code { break-inside: avoid; }
 /* Allow long ids/relations to wrap */
 .db td { overflow-wrap: anywhere; }
 /* TOC */
-.toc { margin: 18px 0 24px; padding: 12px 14px; border-top: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; background: transparent; }
-.toc h2 { margin: 0 0 8px; font-size: 16px; text-align:center; font-weight:700 }
-.toc ul { margin:8px 0 0; padding-left: 18px; }
+.toc { margin: 18px 0 24px; padding: 12px 14px; border-top: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; background: transparent; break-after: page; }
+.toc h2 { margin: 0 0 12px; font-size: 16px; text-align:center; font-weight:700 }
+.toc ul { margin:8px 0 0; padding-left: 0; list-style: none; }
+.toc li { margin: 4px 0; }
 .toc a { color: #0b5cff; text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
-/* Investimento highlight */
-.investment { border: 1px solid #fde68a; background: #fffaf0; padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; }
+/* Conteúdo principal começa em nova página */
+.notion { break-before: page; }
+/* Investimento highlight - removido para limpar visual */
+.investment { margin-bottom: 12px; }
 .investment h2, .investment h3 { margin-top: 8px; }
 /* Table visual tweaks for better print */
 .db th, .db td { padding: 10px 12px; }
@@ -73,14 +76,49 @@ const SCREEN_DEBUG_CSS = `
   .pagedjs_page::after { content: "Página " counter(page); position: absolute; right: 8mm; bottom: 6mm; font-size: 10px; color: #666; }
 }
 
-/* Cover full-page background */
+/* Cover: layout com imagem top, título centro, contato bottom */
 header.cover { position: relative; margin: 0 -16mm 0 -16mm; }
-.cover-page { min-height: calc(297mm - 36mm); /* full content height */ position: relative; overflow: hidden; }
-.cover-banner { position: absolute; left: 0; right: 0; top: 0; height: 100%; z-index: 0; }
-.cover-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cover-content { position: relative; z-index: 2; display:flex; flex-direction:column; align-items:center; justify-content:center; height: 100%; padding: 0 20mm; box-sizing: border-box; }
-.cover-content h1 { color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); font-size: 40px; margin-bottom: 12px; }
-.cover-intro { color: rgba(255,255,255,0.95); max-width: 760px; font-size: 14px; line-height: 1.5; text-align:center; }
+.cover-page { 
+  min-height: calc(297mm - 36mm); 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: space-between;
+  box-sizing: border-box; 
+  padding: 0;
+}
+.cover-banner { 
+  width: 100%; 
+  height: 140px; 
+  overflow: hidden; 
+  margin: 0;
+  flex-shrink: 0;
+}
+.cover-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.cover-content { 
+  text-align: center; 
+  width: 100%; 
+  max-width: 100%;
+  margin: auto;
+  padding: 0 16mm; /* respeita as margens da página A4 */
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cover-content h1 { color: #0f172a; font-size: 36px; font-weight: 700; margin: 0 0 16px; line-height: 1.2; }
+.cover-intro { color: #374151; font-size: 15px; line-height: 1.5; text-align: center; width: 100%; max-width: 100%; }
+.cover-intro p { margin: 8px 0; }
+.cover-intro hr { display: none; } /* remove linhas <hr> do footer */
+.cover-footer {
+  text-align: center;
+  padding: 24px 20mm 32px;
+  color: #374151;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.cover-footer p { margin: 6px 0; }
+.cover-footer strong { color: #0f172a; }
+.cover-footer hr { display: none; } /* remove linhas <hr> soltas */
 `;
 
 /* ===================== Utils gerais ===================== */
@@ -193,11 +231,13 @@ function generateTOC(html) {
   if (!lines.length) return { tocHtml: "", html };
   const tocItems = lines
     .map(
-      (it) => `
-    <li style="margin-left:${(it.level - 1) * 12}px"><a href="#${
-        it.slug
-      }">${escapeHtml(it.text)}</a></li>
-  `
+      (it) => {
+        const indent = it.level === 1 ? 0 : it.level === 2 ? 18 : 36;
+        const fontWeight = it.level === 1 ? 'font-weight:600;' : '';
+        return `
+    <li style="margin-left:${indent}px;${fontWeight}"><a href="#${it.slug}">${escapeHtml(it.text)}</a></li>
+  `;
+      }
     )
     .join("");
   const tocHtml = `<nav class="toc"><h2>Sumário</h2><ul>${tocItems}</ul></nav>`;
@@ -464,9 +504,9 @@ function injectAfterInvestment(bodyHtml, insertHtml) {
         .join("");
 
       // Seção SEM page-break, pois será injetada "dentro" do capítulo 3
+      // Remove o heading da tabela (já está no contexto de Investimento)
       dbHtml += `
         <section class="db-section" id="db-section-${databaseId}">
-          <h2>Atividades — ${escapeHtml(dbTitle)}</h2>
           <table class="db">
             <thead>${thead}</thead>
             <tbody>${tbody}</tbody>
@@ -501,6 +541,25 @@ function injectAfterInvestment(bodyHtml, insertHtml) {
     introHtml = bodyHtml.slice(0, firstHeaderIdx);
     restHtml = bodyHtml.slice(firstHeaderIdx);
   }
+
+  // remove qualquer elemento que contenha apenas "Sumário" do intro
+  introHtml = introHtml.replace(/<h[1-6][^>]*>\s*Sumário\s*<\/h[1-6]>/gi, '');
+  introHtml = introHtml.replace(/<p[^>]*>\s*Sumário\s*<\/p>/gi, '');
+  introHtml = introHtml.replace(/<blockquote[^>]*>[\s\S]*?Sumário[\s\S]*?<\/blockquote>/gi, '');
+  introHtml = introHtml.trim();
+
+  // separa o footer da cover (Contato: e data) do intro principal
+  let coverFooterHtml = "";
+  // Captura desde "Contato:" até o final do intro (inclui nome, email, data, etc)
+  const contactMatch = introHtml.match(/(<p[^>]*>\s*<strong>Contato:<\/strong>[\s\S]*)/i);
+  if (contactMatch) {
+    coverFooterHtml = contactMatch[1];
+    introHtml = introHtml.replace(contactMatch[1], '').trim();
+  }
+
+  // remove parágrafos órfãos com textos residuais indesejados
+  restHtml = restHtml.replace(/<p[^>]*>\s*Descrição dos Serviços\s*<\/p>/gi, '');
+  restHtml = restHtml.trim();
 
   // injeta a(s) tabela(s) logo após o heading "3. Investimento" no restante do documento
   const notionWithDB = injectAfterInvestment(restHtml, dbHtml);
@@ -538,6 +597,22 @@ function injectAfterInvestment(bodyHtml, insertHtml) {
   const notionWithTOC = notionWithAnchors; // already has ids injected
   const notionWithInvestment = wrapInvestment(notionWithTOC);
 
+  // adiciona page-break antes de "2. Atividades" para separar introdução
+  function addPageBreakBeforeAtividades(htmlStr) {
+    // busca o heading "2. Atividades" (ou "2 Atividades" ou variações)
+    const re = /(<h([1-3])[^>]*[^>]*>\s*2\s*[.\-\)]?\s*Atividades[^<]*<\/h\2>)/i;
+    const m = htmlStr.match(re);
+    if (!m) return htmlStr;
+    const idx = m.index;
+    return (
+      htmlStr.slice(0, idx) +
+      `<div class="page-break"></div>` +
+      htmlStr.slice(idx)
+    );
+  }
+
+  const notionWithPageBreaks = addPageBreakBeforeAtividades(notionWithInvestment);
+
   // monta HTML final: capa (título + intro centralizados), página separada só com TOC, depois conteúdo
   const html = `<!doctype html>
 <html>
@@ -550,20 +625,34 @@ function injectAfterInvestment(bodyHtml, insertHtml) {
 <body>
   ${
     embeddedBanner
-      ? `<header class="cover cover-page"><div class="cover-banner"><img src="${embeddedBanner}" alt="capa"/></div><div class="cover-content"><h1 class="cover-title">${escapeHtml(
-          title
-        )}</h1>${introHtml ? `<div class="cover-intro">${introHtml}</div>` : ""}</div></header>`
+      ? `<header class="cover cover-page">
+          <div class="cover-banner"><img src="${embeddedBanner}" alt="capa"/></div>
+          <div class="cover-content">
+            <h1 class="cover-title">${escapeHtml(title)}</h1>
+            ${introHtml ? `<div class="cover-intro">${introHtml}</div>` : ""}
+          </div>
+          ${coverFooterHtml ? `<div class="cover-footer">${coverFooterHtml}</div>` : ""}
+        </header>`
       : coverUrl
-      ? `<header class="cover cover-page"><div class="cover-banner"><img src="${coverUrl}" alt="capa"/></div><div class="cover-content"><h1 class="cover-title">${escapeHtml(
-          title
-        )}</h1>${introHtml ? `<div class="cover-intro">${introHtml}</div>` : ""}</div></header>`
-      : `<header class="cover cover-page"><div class="cover-content"><h1 class="cover-title">${escapeHtml(
-          title
-        )}</h1>${introHtml ? `<div class="cover-intro">${introHtml}</div>` : ""}</div></header>`
+      ? `<header class="cover cover-page">
+          <div class="cover-banner"><img src="${coverUrl}" alt="capa"/></div>
+          <div class="cover-content">
+            <h1 class="cover-title">${escapeHtml(title)}</h1>
+            ${introHtml ? `<div class="cover-intro">${introHtml}</div>` : ""}
+          </div>
+          ${coverFooterHtml ? `<div class="cover-footer">${coverFooterHtml}</div>` : ""}
+        </header>`
+      : `<header class="cover cover-page">
+          <div class="cover-content">
+            <h1 class="cover-title">${escapeHtml(title)}</h1>
+            ${introHtml ? `<div class="cover-intro">${introHtml}</div>` : ""}
+          </div>
+          ${coverFooterHtml ? `<div class="cover-footer">${coverFooterHtml}</div>` : ""}
+        </header>`
   }
   <main>
-    <section class="page-break">${tocHtml}</section>
-    <section class="notion">${notionWithInvestment}</section>
+    ${tocHtml}
+    <section class="notion">${notionWithPageBreaks}</section>
     ${
       !dbHtml
         ? `<section class="page-break"><div style="padding:12px;border:1px solid #fca5a5;background:#fef2f2;color:#991b1b">
