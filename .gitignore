@@ -1,0 +1,8 @@
+# Ignorar arquivos de ambiente
+.env
+.env.local
+mini-export/.env
+
+# Outras pastas que não precisam ir para o git
+node_modules
+.DS_Store
